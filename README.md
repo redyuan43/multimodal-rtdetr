@@ -67,17 +67,41 @@ data_test/
 
 ### 2. 测试数据加载器
 ```bash
+Bash(python3 -c "
+      from config.class_mapping import *
+      print('📊 匹配分析结果:')
+      print(f'🎯 训练类别数: {NUM_MAPPED_CLASSES}')
+      print(f'📋 训练类别: {MAPPED_CLASS_NAMES}')
+      print(f'🔗 映射关系:')
+      for user_id, coco_id in USER_TO_COCO_MAPPING.items():
+          user_name = USER_CLASSES[user_id]
+          coco_name = COCO_CLASSES[coco_id]
+          print(f'  {user_name} (ID:{user_id}) -> {coco_name} (COCO ID:{coco_id})')
+      ")
+  ⎿  📊 匹配的类别数量: 7
+     📋 匹配的类别: ['phone', 'plastic bottle', 'basketball', 'book', 'chair', 'umbrella(closed)', 'umbrella(open)']
+     🔗 映射关系: {1: 67, 2: 39, 3: 32, 4: 73, 8: 56, 15: 25, 16: 25}
+     📊 匹配分析结果:
+     🎯 训练类别数: 7
+     📋 训练类别: ['phone', 'plastic bottle', 'basketball', 'book', 'chair', 'umbrella(closed)', 'umbrella(open)']
+     🔗 映射关系:
+       phone (ID:1) -> cell phone (COCO ID:67)
+       plastic bottle (ID:2) -> bottle (COCO ID:39)
+       basketball (ID:3) -> sports ball (COCO ID:32)
+       book (ID:4) -> book (COCO ID:73)
+       chair (ID:8) -> chair (COCO ID:56)
+       umbrella(closed) (ID:15) -> umbrella (COCO ID:25)
+       umbrella(open) (ID:16) -> umbrella (COCO ID:25)
 ```
 
 ### 3. 模型训练
 ```bash
-python3 train.py \
-    --data_root data_test \
-    --num_classes 20 \
-    --epochs 100 \
-    --batch_size 8 \
-    --learning_rate 1e-4 \
-    --output_dir outputs/multimodal_rtdetr
+python3 train_filtered.py \
+      --data_root data_test \
+      --epochs 50 \
+      --batch_size 4 \
+      --learning_rate 1e-4 \
+      --output_dir outputs/filtered_multimodal_rtdetr
 ```
 
 #### 训练参数说明
